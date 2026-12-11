@@ -13,5 +13,5 @@ jobs:
       issues: read
       actions: read
       id-token: write
-    uses: tyalau/.github/.github/workflows/dependabot-triage.yml@feat/reusable-claude-workflows
+    uses: tyalau/.github/.github/workflows/dependabot-triage.yml@main
     secrets: inherit
