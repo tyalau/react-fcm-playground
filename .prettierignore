@@ -2,3 +2,6 @@ dist/
 coverage/
 pnpm-lock.yaml
 CHANGELOG.md
+# Synced from tyalau/.github (pnpm sync:claude); formatting them would make them differ from the source
+.claude/rules/
+.claude/skills/
