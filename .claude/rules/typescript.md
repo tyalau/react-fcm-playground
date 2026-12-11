@@ -12,3 +12,4 @@ paths:
 - Use `type` for props and unions, not `interface`.
 - Model states that go together as a discriminated union, not several optional props that must be set as a group.
 - Derive types from values (`as const`, `typeof`, `keyof typeof`) so a union has one definition. Import an existing type instead of re-declaring it.
+- Sync workflow test line. Do not merge.
