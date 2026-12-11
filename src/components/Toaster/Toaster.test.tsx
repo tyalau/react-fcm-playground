@@ -1,4 +1,4 @@
-import { ToastOptions } from '@chakra-ui/react'
+import type { ToastOptions } from '@chakra-ui/react'
 import { screen } from '@testing-library/react'
 import useToaster from '@/hooks/useToaster'
 import render from '@/test-utils/render'

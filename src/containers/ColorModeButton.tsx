@@ -1,6 +1,5 @@
 import * as React from 'react'
-import type { IconButtonProps } from '@chakra-ui/react'
-import { ClientOnly, IconButton, Skeleton } from '@chakra-ui/react'
+import { ClientOnly, IconButton, Skeleton, type IconButtonProps } from '@chakra-ui/react'
 import { LuMoon, LuSun } from 'react-icons/lu'
 import { useColorMode } from '@/hooks/useColorMode'
 

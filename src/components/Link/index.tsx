@@ -1,4 +1,4 @@
-import { Link as CuiLink, LinkProps as CuiLinkProps } from '@chakra-ui/react'
+import { Link as CuiLink, type LinkProps as CuiLinkProps } from '@chakra-ui/react'
 import { LuExternalLink } from 'react-icons/lu'
 
 type LinkProps = CuiLinkProps & {
