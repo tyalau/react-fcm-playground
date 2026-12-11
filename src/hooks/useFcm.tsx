@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { onMessage } from 'firebase/messaging'
-import { DataMessage } from '@/types/notification'
+import type { DataMessage } from '@/types/notification'
 import { composeNotification } from '@/utils/notification'
 import { messaging } from '@/lib/firebase'
 

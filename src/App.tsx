@@ -18,7 +18,7 @@ import { useFieldArray, useForm, Controller } from 'react-hook-form'
 import { IoIosAdd } from 'react-icons/io'
 import { LuExternalLink, LuInfo } from 'react-icons/lu'
 import { MdDeleteOutline } from 'react-icons/md'
-import { MessageForm, MessageType, NotificationMessage } from '@/types/notification'
+import type { MessageForm, MessageType, NotificationMessage } from '@/types/notification'
 import { messaging } from '@/lib/firebase'
 import useFcm from '@/hooks/useFcm'
 import useToaster from '@/hooks/useToaster'
@@ -43,6 +43,7 @@ const App = () => {
     formState: { errors, isValid },
     setValue,
     watch,
+    getValues,
     trigger,
   } = useForm<MessageForm>({
     defaultValues: {
@@ -78,6 +79,8 @@ const App = () => {
 
   const toaster = useToaster()
 
+  // React Hook Form's watch() cannot be memoized by React Compiler, which this app does not use
+  // eslint-disable-next-line react-hooks/incompatible-library
   const formValues = watch()
 
   const ClipboardIconButton = () => {
@@ -336,7 +339,7 @@ const App = () => {
                           {...register(`data.${index}.key`, {
                             required: 'Key is required.',
                             validate: (value) => {
-                              const duplicated = watch('data').find((f, i) => f.key === value && i !== index)
+                              const duplicated = getValues('data').find((f, i) => f.key === value && i !== index)
                               if (duplicated) {
                                 return 'Each key must be unique.'
                               }

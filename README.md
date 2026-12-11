@@ -1,7 +1,6 @@
 # Firebase Cloud Messaging Playground
 
 This is a demo project showcasing Firebase Cloud Messaging (FCM) in a modern React app.
-It is based on my [react-ts-boilerplate](https://github.com/tyalau/react-ts-boilerplate) Git Template Repository.
 
 **[View Demo](https://react-fcm-playground.web.app/)**
 
@@ -26,8 +25,7 @@ It is based on my [react-ts-boilerplate](https://github.com/tyalau/react-ts-boil
 
 Ensure you have the followings:
 
-- [Node.js](https://nodejs.org/) (>= v24.14.1)
-- [PNPM](https://pnpm.io/) (>= v10.6.3)
+- [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/), at the versions pinned in `engines` and `packageManager` in `package.json`
 - A [Firebase project](https://firebase.google.com/) with Cloud Messaging enabled
   (and VAPID key + web app credentials generated)
 
@@ -93,7 +91,6 @@ pnpm dev
    ![Notification Permission Prompt](./assets/notification-permission-prompt.png)
 
 3. If permission is granted:
-
    - A success toast will appear, and you can click **"Copy"** to copy the token to your clipboard.
 
      ![Token Generated Toast](./assets/token-generate-toast.png)
@@ -103,7 +100,6 @@ pnpm dev
      ![FCM Token Text Field](./assets/fcm-token-text-field.png)
 
 4. You can compose and preview the payload (learn more about [message types](https://firebase.google.com/docs/cloud-messaging/concept-options#notifications_and_data_messages)):
-
    - **Notification Message**
 
      ![Notification Message Payload](./assets/notification-message-payload.png)
@@ -136,7 +132,6 @@ pnpm dev
      ```
 
      To customize the payload, update the following files:
-
      - [`DataMessage`](./src/types/notification.ts): Defines the data payload.
      - [`composeNotification`](./src/utils/notification.ts): Handles how the data payload is converted into a notification.
 
