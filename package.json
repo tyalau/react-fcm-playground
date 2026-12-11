@@ -25,7 +25,8 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "changeset": "changeset",
-    "version-packages": "changeset version"
+    "version-packages": "changeset version",
+    "sync:claude": "pnpm dlx degit tyalau/.github/claude/rules .claude/rules --force && pnpm dlx degit tyalau/.github/claude/skills .claude/skills --force"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.19.2",
