@@ -1,7 +1,7 @@
-import { Toaster as ChakraToaster, Portal, Spinner, Stack, Toast, type createToaster } from '@chakra-ui/react'
+import { Toaster as ChakraToaster, Portal, Spinner, Stack, Toast, type CreateToasterReturn } from '@chakra-ui/react'
 
 type ToastProps = {
-  toaster: ReturnType<typeof createToaster>
+  toaster: CreateToasterReturn
 }
 
 export default function Toaster({ toaster }: ToastProps) {
