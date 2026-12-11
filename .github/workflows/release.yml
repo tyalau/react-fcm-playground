@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Never run two releases at once
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+env:
+  HUSKY: 0
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      # Push the "Version Packages" branch and tags, and create GitHub releases
+      contents: write
+      # Open / update the "Version Packages" PR
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: tyalau/.github/.github/actions/setup@main
+
+      # Open the "Version Packages" PR while changesets are pending. Once that PR is merged
+      # (no changesets left) tag the release; the app is private and deployed by Firebase, so nothing is published.
+      - name: Create release PR or tag
+        uses: changesets/action@v2
+        with:
+          version-script: pnpm version-packages
+          publish-script: pnpm changeset git-tag
+          commit-message: "chore(release): version packages"
+          pr-title: "chore(release): version packages"

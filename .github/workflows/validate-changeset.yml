@@ -1,0 +1,10 @@
+name: Validate Changesets
+
+on:
+  pull_request:
+
+jobs:
+  validate-changeset:
+    permissions:
+      contents: read
+    uses: tyalau/.github/.github/workflows/validate-changeset.yml@main
