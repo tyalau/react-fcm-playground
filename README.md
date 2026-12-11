@@ -18,8 +18,20 @@ This is a demo project showcasing Firebase Cloud Messaging (FCM) in a modern Rea
 - [**ESLint**](https://eslint.org/) – Lints code to maintain quality and prevent errors.
 - [**Lint-staged**](https://github.com/okonet/lint-staged) - Runs pre-commit checks on staged files, ensuring only formatted code is committed.
 - [**Vitest**](https://vitest.dev/) – A unit testing framework.
-- [**Changeset**](https://github.com/changesets/changesets) – Manages versioning and changelogs.
-- [**GitHub Actions**](https://github.com/features/actions) - Automates linting, testing, and formatting in CI.
+- [**Changesets**](https://github.com/changesets/changesets) – Manages versioning and changelogs.
+- [**GitHub Actions**](https://github.com/features/actions) – Runs format, lint, test and build checks in CI, deploys to Firebase Hosting and prepares releases.
+- [**Claude Code**](https://claude.com/claude-code) – Reviews pull requests and answers `@claude` comments in CI (see [Shared setup](#shared-setup)).
+
+## Shared setup
+
+Lint, format, TypeScript, CI and AI settings come from my other repositories instead of being copied here:
+
+- **Configs**: `@tyalau/eslint-config`, `@tyalau/prettier-config` and `@tyalau/typescript-config`, published from [engineering-hub](https://github.com/tyalau/engineering-hub).
+- **CI building blocks**: PR triage and labeling, changeset validation, the Node and pnpm setup action, and the Claude workflows are reusable workflows in [tyalau/.github](https://github.com/tyalau/.github). The workflows here are thin callers.
+- **Claude rules and skills**: `.claude/rules` and `.claude/skills` are synced from `tyalau/.github` with `pnpm sync:claude` (a weekly workflow also opens a PR when they change). Do not edit them here.
+- **Releases**: a "version packages" PR and a git tag via Changesets. Nothing is published to npm.
+
+Repo-specific guidance for agents is in [`CLAUDE.md`](./CLAUDE.md).
 
 ## Prerequisites
 
@@ -74,11 +86,14 @@ pnpm dev
 
 - `pnpm build` – Build the app for production with env variables.
 - `pnpm build:env` – Build with custom environment (e.g. `ENV=dev pnpm build:env`).
-- `pnpm lint` – Run ESLint for code quality.
-- `pnpm prettier:fix` – Format code using Prettier.
+- `pnpm lint` – Run ESLint with zero warnings allowed.
+- `pnpm check-types` – Type-check with `tsc`.
+- `pnpm format` – Format code using Prettier (`pnpm format:check` only checks).
 - `pnpm test` – Run unit tests with Vitest.
 - `pnpm test:watch` – Watch mode for tests.
 - `pnpm test:ui` – Launch the Vitest UI for interactive test execution.
+- `pnpm changeset` – Add a changeset for a user-facing change.
+- `pnpm sync:claude` – Pull the shared Claude rules and skills from `tyalau/.github`.
 
 ## How to Use
 
@@ -141,7 +156,7 @@ pnpm dev
 
 ## Deployment
 
-This project is deployed to Firebase Hosting using GitHub Actions.
+This project is deployed to Firebase Hosting using GitHub Actions on every merge to `main`.
 
 You can find the workflow at:
-[`.github/workflows/firebase-hosting.yml`](.github/workflows/firebase-hosting-merge.yml)
+[`.github/workflows/firebase-hosting-merge.yml`](.github/workflows/firebase-hosting-merge.yml)
