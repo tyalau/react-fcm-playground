@@ -9,3 +9,5 @@ Replace Chakra UI with the shared `@tyalau/ui` components
 - Add a copy button for the registration token
 - Give the key and value inputs and the remove buttons accessible names
 - Use a violet primary color instead of the library default blue, by overriding the `--primary` and `--ring` tokens
+
+Delivered in #108, #109, #110, #112, #113 and #114.
