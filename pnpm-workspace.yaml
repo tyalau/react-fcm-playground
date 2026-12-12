@@ -3,3 +3,6 @@ allowBuilds:
   esbuild: true
   "@firebase/util": false
   protobufjs: false
+
+minimumReleaseAgeExclude:
+  - "@tyalau/ui@0.1.0-beta.1"
