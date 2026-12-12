@@ -31,7 +31,7 @@
   "dependencies": {
     "@chakra-ui/react": "^3.38.0",
     "@emotion/react": "^11.14.0",
-    "@tyalau/ui": "0.1.0-beta.1",
+    "@tyalau/ui": "0.1.0-beta.2",
     "firebase": "^12.12.1",
     "lucide-react": "^1.90.0",
     "next-themes": "^0.4.6",

@@ -173,8 +173,8 @@ importers:
         specifier: ^11.14.0
         version: 11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@7.2.0)
       '@tyalau/ui':
-        specifier: 0.1.0-beta.1
-        version: 0.1.0-beta.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.1.0-beta.2
+        version: 0.1.0-beta.2(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       firebase:
         specifier: ^12.12.1
         version: 12.13.0
@@ -2259,8 +2259,8 @@ packages:
   '@tyalau/typescript-config@0.1.0-beta.0':
     resolution: {integrity: sha512-U9/1CcweaOqSGTPKcPjDjcVtW5GGKsRhWhtlABXMP1DXpV3wP7bdq8n8QzSmPcgCfLlYlM6mt0xMLInHm8o6ug==}
 
-  '@tyalau/ui@0.1.0-beta.1':
-    resolution: {integrity: sha512-TckPvnhaco/g4Jy8nbEckKAP5TCQj9kOk8K5lwIDEhg5yeO/B4iXMGhM97elrRH2Wlfz9KlU9LgAXyPEMNAWNg==}
+  '@tyalau/ui@0.1.0-beta.2':
+    resolution: {integrity: sha512-EpOqlazXz4mzXvcXIwKvq/2l1HaqNQQhanO5cmQlwPuCAs43Wy0lkF0imo3d+GjRbvAOCk1h+/O7c2KBfwSLWQ==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -7163,7 +7163,7 @@ snapshots:
 
   '@tyalau/typescript-config@0.1.0-beta.0': {}
 
-  '@tyalau/ui@0.1.0-beta.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tyalau/ui@0.1.0-beta.2(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       class-variance-authority: 0.7.1
       clsx: 2.1.1
