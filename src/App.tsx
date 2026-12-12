@@ -14,6 +14,7 @@ import {
   Text,
 } from '@chakra-ui/react'
 import { Link } from '@tyalau/ui/Link'
+import { Toaster, toast } from '@tyalau/ui/Toast'
 import { getToken } from 'firebase/messaging'
 import { Info } from 'lucide-react'
 import { useFieldArray, useForm, Controller } from 'react-hook-form'
@@ -22,12 +23,11 @@ import { LuExternalLink } from 'react-icons/lu'
 import { MdDeleteOutline } from 'react-icons/md'
 import type { MessageForm, MessageType, NotificationMessage } from '@/types/notification'
 import { messaging } from '@/lib/firebase'
+import { useColorMode } from '@/hooks/useColorMode'
 import useFcm from '@/hooks/useFcm'
-import useToaster from '@/hooks/useToaster'
 import Dialog from '@/components/Dialog'
 import JsonSnippet from '@/components/JsonSnippet'
 import RadioCard from '@/components/RadioCard'
-import Toaster from '@/components/Toaster'
 import ColorModeButton from '@/containers/ColorModeButton'
 import ToggleTip from './components/ToggleTip'
 
@@ -69,16 +69,14 @@ const App = () => {
   const onSubmit = handleSubmit((data) => {
     const formatted = JSON.stringify(getMessagePayload(data), null, 2)
     navigator.clipboard.writeText(formatted)
-    toaster.create({
-      title: 'Success!',
-      type: 'success',
-      duration: 5000,
+    toast.success('Success!', {
       description: 'JSON payload copied to clipboard.',
-      closable: true,
+      duration: 5000,
+      closeButton: true,
     })
   })
 
-  const toaster = useToaster()
+  const { colorMode } = useColorMode()
 
   // React Hook Form's watch() cannot be memoized by React Compiler, which this app does not use
   // eslint-disable-next-line react-hooks/incompatible-library
@@ -109,18 +107,16 @@ const App = () => {
         })
         if (token) {
           setValue('token', token)
-          toaster.create({
-            title: 'Registration token generated.',
-            type: 'success',
-            duration: 5000,
+          toast.success('Registration token generated.', {
             description: 'Copy to clipboard?',
+            duration: 5000,
             action: {
               label: 'Copy',
               onClick: () => {
                 navigator.clipboard.writeText(token)
               },
             },
-            closable: true,
+            closeButton: true,
           })
         } else {
           console.warn('No registration token available. Request permission to generate one.')
@@ -128,12 +124,10 @@ const App = () => {
         }
       } catch (error) {
         console.error('Error when generating token: ', error)
-        toaster.create({
-          title: 'Error',
-          type: 'error',
-          duration: 5000,
+        toast.error('Error', {
           description: 'Unable to generate registration token.',
-          closable: true,
+          duration: 5000,
+          closeButton: true,
         })
       }
     }
@@ -203,12 +197,10 @@ const App = () => {
       window.open(url, '_blank')
     } catch (error) {
       console.error('Failed to open API Explorer:', error)
-      toaster.create({
-        title: 'Failed to open API Explorer',
-        type: 'error',
-        duration: 5000,
+      toast.error('Failed to open API Explorer', {
         description: 'Please check your configuration.',
-        closable: true,
+        duration: 5000,
+        closeButton: true,
       })
     }
   }
@@ -226,7 +218,7 @@ const App = () => {
         body={<p>{"We'd like to send you notifications. Tap 'Enable' to continue."}</p>}
         footer={<Button onClick={requestNotificationPermission}>Enable</Button>}
       />
-      <Toaster toaster={toaster} />
+      <Toaster position="bottom-right" theme={colorMode} />
       <Container>
         <Flex justifyContent="space-between" alignItems="center" py="2">
           <Heading>Firebase Cloud Messaging Playground</Heading>
