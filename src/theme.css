@@ -1,0 +1,11 @@
+/* Theme: the library's blue primary shifted to violet (hue 262 to 293).
+   Unlayered rules beat the library's layers, so no !important is needed. */
+:root {
+  --primary: oklch(54.6% 0.245 293);
+  --ring: oklch(54.6% 0.245 293);
+}
+
+.dark {
+  --primary: oklch(58% 0.214 293);
+  --ring: oklch(58% 0.214 293);
+}
