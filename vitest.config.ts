@@ -12,5 +12,7 @@ export default defineConfig({
       enabled: true,
     },
     include: ['./src/**/*.test.ts', './src/**/*.test.tsx'],
+    // The library's dist uses extensionless relative imports, which Node cannot resolve; let Vite process it
+    server: { deps: { inline: ['@tyalau/ui'] } },
   },
 })

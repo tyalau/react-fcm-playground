@@ -1,12 +1,12 @@
 import { screen, fireEvent, waitFor } from '@testing-library/react'
-import { FaRegQuestionCircle } from 'react-icons/fa'
+import { Info } from 'lucide-react'
 import render from '@/test-utils/render'
 import ToggleTip from './index'
 
 describe('ToggleTip', async () => {
   it('renders icon and shows popover content on click', async () => {
     const contentText = 'This is a tooltip'
-    render(<ToggleTip icon={<FaRegQuestionCircle data-testid="tip-icon" />} content={<p>{contentText}</p>} />)
+    render(<ToggleTip icon={<Info data-testid="tip-icon" />} label="About this field" content={<p>{contentText}</p>} />)
 
     const icon = screen.getByTestId('tip-icon')
     expect(icon).toBeInTheDocument()

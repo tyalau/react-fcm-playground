@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Chakra and @tyalau/ui both declare cascade layers; without this order Chakra's reset layer outranks the library's utilities. Remove it together with Chakra. -->
+    <style>
+      @layer reset, base, tokens, recipes, theme, components, utilities;
+    </style>
     <title>Firebase Cloud Messaging Playground</title>
   </head>
   <body>
