@@ -1,6 +1,6 @@
 # Claude Code Instructions for react-fcm-playground
 
-A demo of Firebase Cloud Messaging (FCM) in a React app: Vite, React 19, TypeScript, Chakra UI v3, Vitest. It is a **private app, not a published package**. It deploys to Firebase Hosting on every merge to `main`. Required Node and pnpm versions live in `engines` and `packageManager` in `package.json`; do not copy version numbers elsewhere.
+A demo of Firebase Cloud Messaging (FCM) in a React app: Vite, React 19, TypeScript, `@tyalau/ui` (Radix UI and Tailwind), Vitest. It is a **private app, not a published package**. It deploys to Firebase Hosting on every merge to `main`. Required Node and pnpm versions live in `engines` and `packageManager` in `package.json`; do not copy version numbers elsewhere.
 
 Context is layered. This file holds what applies everywhere. Path-scoped rules in `.claude/rules/` load when you read a matching file.
 
@@ -9,7 +9,7 @@ Context is layered. This file holds what applies everywhere. Path-scoped rules i
 - **Lint, format and TypeScript config** come from `@tyalau/eslint-config`, `@tyalau/prettier-config` and `@tyalau/typescript-config`, published from [engineering-hub](https://github.com/tyalau/engineering-hub). Do not copy their rules into this repo. If a rule is wrong, change the preset there. The only local ESLint additions are the ignores for generated files and `no-console: off` for `scripts/`, `templates/` and `src/hooks/useFcm.tsx` (FCM demo output).
 - **CI building blocks** (`triage`, `validate-changeset`, the `setup` action) come from [tyalau/.github](https://github.com/tyalau/.github) at `@main`. Edit them there, not here.
 - **Claude rules and skills** in `.claude/rules/` and `.claude/skills/` are synced from `tyalau/.github` (`claude/rules`, `claude/skills`) with `pnpm sync:claude`. Do not edit them here; change them in `tyalau/.github` and sync again. Put repo-specific guidance in this file.
-- Reusable UI belongs in `@tyalau/ui` (engineering-hub). `src/components` still holds Chakra wrappers (`Dialog`, `Link`, `RadioCard`, `Toaster`, `ToggleTip`) until the app moves to that library; do not add new generic UI wrappers.
+- Reusable UI belongs in `@tyalau/ui` (engineering-hub). If the app needs a component the library lacks, add it there first. `src/components` holds app-specific pieces built on the library (`Dialog`, `RadioCard`, `ToggleTip`, `CopyButton`, `JsonSnippet`).
 
 ## Project structure
 

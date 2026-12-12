@@ -9,7 +9,7 @@ This is a demo project showcasing Firebase Cloud Messaging (FCM) in a modern Rea
 - [**React**](https://react.dev/) – A JavaScript library for building user interfaces.
 - [**TypeScript**](https://www.typescriptlang.org/) – Statically typed JavaScript for an improved development experience.
 - [**Vite**](https://vitejs.dev/) – A fast build tool and development server.
-- [**Chakra UI**](https://chakra-ui.com/) – A simple, modular React component library.
+- [**@tyalau/ui**](https://github.com/tyalau/engineering-hub/tree/main/packages/ui) – React components built on Radix UI and Tailwind CSS, shared across my projects.
 
 ## Development Tools
 
