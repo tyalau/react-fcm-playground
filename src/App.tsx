@@ -13,10 +13,12 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react'
+import { Link } from '@tyalau/ui/Link'
 import { getToken } from 'firebase/messaging'
+import { Info } from 'lucide-react'
 import { useFieldArray, useForm, Controller } from 'react-hook-form'
 import { IoIosAdd } from 'react-icons/io'
-import { LuExternalLink, LuInfo } from 'react-icons/lu'
+import { LuExternalLink } from 'react-icons/lu'
 import { MdDeleteOutline } from 'react-icons/md'
 import type { MessageForm, MessageType, NotificationMessage } from '@/types/notification'
 import { messaging } from '@/lib/firebase'
@@ -24,7 +26,6 @@ import useFcm from '@/hooks/useFcm'
 import useToaster from '@/hooks/useToaster'
 import Dialog from '@/components/Dialog'
 import JsonSnippet from '@/components/JsonSnippet'
-import Link from '@/components/Link'
 import RadioCard from '@/components/RadioCard'
 import Toaster from '@/components/Toaster'
 import ColorModeButton from '@/containers/ColorModeButton'
@@ -254,28 +255,29 @@ const App = () => {
             </Text>
           </Stack>
           <RadioCard
-            label={
-              <HStack alignItems="center" gap="1">
-                Message Type
-                <ToggleTip
-                  icon={<LuInfo />}
-                  content={
-                    <Text>
-                      FCM offers a broad range of messaging options and capabilities.{' '}
-                      <Link
-                        href="https://firebase.google.com/docs/cloud-messaging/concept-options#notifications_and_data_messages"
-                        isExternal
-                      >
-                        Read more
-                      </Link>
-                    </Text>
-                  }
-                  positioning={{ placement: 'right-start' }}
-                />
-              </HStack>
+            label="Message Type"
+            labelAddon={
+              <ToggleTip
+                icon={<Info />}
+                label="About message types"
+                side="right"
+                align="start"
+                content={
+                  <Text>
+                    FCM offers a broad range of messaging options and capabilities.{' '}
+                    <Link
+                      href="https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type"
+                      underline="always"
+                      isExternal
+                    >
+                      Read more
+                    </Link>
+                  </Text>
+                }
+              />
             }
             value={messageType}
-            onValueChange={(e) => setMessageType(e.value as MessageType)}
+            onValueChange={(value) => setMessageType(value as MessageType)}
             items={[
               {
                 value: 'notification',

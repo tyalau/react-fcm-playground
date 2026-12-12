@@ -1,3 +1,0 @@
-/* Chakra and @tyalau/ui both declare cascade layers. Without this order Chakra's reset layer
-   outranks the library's utilities. Remove it together with Chakra. */
-@layer reset, base, tokens, recipes, theme, components, utilities;

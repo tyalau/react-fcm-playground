@@ -9,7 +9,7 @@ describe('RadioCard', () => {
   ]
 
   it('renders label and all items', async () => {
-    render(<RadioCard label="Choose one" items={items} value="a" onChange={() => {}} />)
+    render(<RadioCard label="Choose one" items={items} value="a" onValueChange={() => {}} />)
     const label = await screen.findByText('Choose one')
     expect(label).toBeInTheDocument()
     expect(screen.getByText('Option A')).toBeInTheDocument()
@@ -19,15 +19,29 @@ describe('RadioCard', () => {
 
   it('calls onChange when an item is clicked', async () => {
     const handleChange = vi.fn()
-    render(<RadioCard label="Choose one" items={items} value="a" onChange={handleChange} />)
+    render(<RadioCard label="Choose one" items={items} value="a" onValueChange={handleChange} />)
     const option = await screen.findByText('Option B')
     fireEvent.click(option)
     expect(handleChange).toHaveBeenCalled()
   })
 
   it('shows the correct item as checked', async () => {
-    render(<RadioCard label="Choose one" items={items} value="b" onChange={() => {}} />)
+    render(<RadioCard label="Choose one" items={items} value="b" onValueChange={() => {}} />)
     const inputs = await screen.findAllByRole('radio')
     expect(inputs[1]).toBeChecked()
+  })
+
+  it('names the group by its label and keeps the addon out of the name', () => {
+    render(
+      <RadioCard
+        label="Choose one"
+        labelAddon={<button type="button">More info</button>}
+        items={items}
+        value="a"
+        onValueChange={() => {}}
+      />
+    )
+    expect(screen.getByRole('radiogroup', { name: 'Choose one' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'More info' })).toBeInTheDocument()
   })
 })

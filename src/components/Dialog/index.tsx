@@ -1,4 +1,4 @@
-import { Dialog as ChakraDialog, Portal } from '@chakra-ui/react'
+import { Dialog as UiDialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@tyalau/ui/Dialog'
 
 type DialogProps = {
   open: boolean
@@ -7,21 +7,19 @@ type DialogProps = {
   footer: React.ReactNode
 }
 
+// No onOpenChange and no close button: the dialog stays open until the parent closes it
 export default function Dialog({ open, title, body, footer }: DialogProps) {
   return (
-    <ChakraDialog.Root open={open}>
-      <Portal>
-        <ChakraDialog.Backdrop />
-        <ChakraDialog.Positioner>
-          <ChakraDialog.Content>
-            <ChakraDialog.Header>
-              <ChakraDialog.Title>{title}</ChakraDialog.Title>
-            </ChakraDialog.Header>
-            <ChakraDialog.Body>{body}</ChakraDialog.Body>
-            <ChakraDialog.Footer>{footer}</ChakraDialog.Footer>
-          </ChakraDialog.Content>
-        </ChakraDialog.Positioner>
-      </Portal>
-    </ChakraDialog.Root>
+    <UiDialog open={open}>
+      <DialogContent showCloseButton={false}>
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+        </DialogHeader>
+        <DialogDescription asChild>
+          <div>{body}</div>
+        </DialogDescription>
+        <DialogFooter>{footer}</DialogFooter>
+      </DialogContent>
+    </UiDialog>
   )
 }

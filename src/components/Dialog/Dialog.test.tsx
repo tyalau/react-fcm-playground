@@ -25,4 +25,12 @@ describe('Dialog', () => {
     expect(screen.queryByText('Hidden Body')).not.toBeInTheDocument()
     expect(screen.queryByText('Hidden Footer')).not.toBeInTheDocument()
   })
+
+  it('is named by the title, described by the body and has no close button', () => {
+    render(<Dialog open title="Test Title" body={<p>Test Body</p>} footer={<button type="button">Test Footer</button>} />)
+
+    const dialog = screen.getByRole('dialog', { name: 'Test Title', description: 'Test Body' })
+    expect(dialog).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument()
+  })
 })

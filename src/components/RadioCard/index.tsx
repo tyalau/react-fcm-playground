@@ -1,7 +1,12 @@
-import { HStack, RadioCard as CuiRadioCard } from '@chakra-ui/react'
+import { useId } from 'react'
+import { Flex } from '@tyalau/ui/Flex'
+import { Label } from '@tyalau/ui/Label'
+import { RadioCard as UiRadioCard, type RadioCardRootProps } from '@tyalau/ui/RadioCard'
 
-type RadioCardProps = CuiRadioCard.RootProps & {
-  label: React.ReactNode
+type RadioCardProps = Omit<RadioCardRootProps, 'aria-labelledby'> & {
+  label: string
+  /** Rendered next to the label, outside the group's accessible name */
+  labelAddon?: React.ReactNode
   items: {
     value: string
     title: React.ReactNode
@@ -9,24 +14,22 @@ type RadioCardProps = CuiRadioCard.RootProps & {
   }[]
 }
 
-export default function RadioCard({ label, items, ...props }: RadioCardProps) {
+export default function RadioCard({ label, labelAddon, items, ...props }: RadioCardProps) {
+  const labelId = useId()
+
   return (
-    <CuiRadioCard.Root {...props}>
-      <CuiRadioCard.Label>{label}</CuiRadioCard.Label>
-      <HStack align="stretch">
+    <Flex direction="column" gap="sm">
+      <Flex align="center" gap="xs">
+        <Label asChild>
+          <span id={labelId}>{label}</span>
+        </Label>
+        {labelAddon}
+      </Flex>
+      <UiRadioCard.Root aria-labelledby={labelId} {...props}>
         {items.map(({ value, title, description }) => (
-          <CuiRadioCard.Item value={value} key={value}>
-            <CuiRadioCard.ItemHiddenInput />
-            <CuiRadioCard.ItemControl>
-              <CuiRadioCard.ItemContent>
-                <CuiRadioCard.ItemText>{title}</CuiRadioCard.ItemText>
-                {description && <CuiRadioCard.ItemDescription>{description}</CuiRadioCard.ItemDescription>}
-              </CuiRadioCard.ItemContent>
-              <CuiRadioCard.ItemIndicator />
-            </CuiRadioCard.ItemControl>
-          </CuiRadioCard.Item>
+          <UiRadioCard.Item key={value} value={value} label={title} description={description} />
         ))}
-      </HStack>
-    </CuiRadioCard.Root>
+      </UiRadioCard.Root>
+    </Flex>
   )
 }
