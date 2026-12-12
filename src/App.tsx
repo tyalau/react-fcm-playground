@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react'
-import { Button, Clipboard, Field, IconButton, Input, InputGroup } from '@chakra-ui/react'
+import { Button } from '@tyalau/ui/Button'
 import { Container } from '@tyalau/ui/Container'
+import { Field } from '@tyalau/ui/Field'
 import { Flex } from '@tyalau/ui/Flex'
+import { IconButton } from '@tyalau/ui/IconButton'
+import { Input } from '@tyalau/ui/Input'
+import { InputGroup } from '@tyalau/ui/InputGroup'
 import { Link } from '@tyalau/ui/Link'
 import { Toaster, toast } from '@tyalau/ui/Toast'
 import { getToken } from 'firebase/messaging'
-import { Info } from 'lucide-react'
-import { useFieldArray, useForm, Controller } from 'react-hook-form'
-import { IoIosAdd } from 'react-icons/io'
-import { LuExternalLink } from 'react-icons/lu'
-import { MdDeleteOutline } from 'react-icons/md'
+import { ExternalLink, Info, Plus, Trash2 } from 'lucide-react'
+import { useFieldArray, useForm } from 'react-hook-form'
 import type { MessageForm, MessageType, NotificationMessage } from '@/types/notification'
 import { messaging } from '@/lib/firebase'
 import { useColorMode } from '@/hooks/useColorMode'
 import useFcm from '@/hooks/useFcm'
+import CopyButton from '@/components/CopyButton'
 import Dialog from '@/components/Dialog'
 import JsonSnippet from '@/components/JsonSnippet'
 import RadioCard from '@/components/RadioCard'
@@ -71,15 +73,6 @@ const App = () => {
   // eslint-disable-next-line react-hooks/incompatible-library
   const formValues = watch()
 
-  const ClipboardIconButton = () => {
-    return (
-      <Clipboard.Trigger asChild>
-        <IconButton variant="surface" size="xs" me="-2" disabled={!formValues.token} aria-label="Copy to clipboard">
-          <Clipboard.Indicator />
-        </IconButton>
-      </Clipboard.Trigger>
-    )
-  }
   useFcm()
 
   useEffect(() => {
@@ -198,6 +191,7 @@ const App = () => {
   const dataMessageError = Array.isArray(errors.data)
     ? errors.data.reverse().find((field) => field?.key?.message)?.key?.message
     : undefined
+  const keyInvalid = Array.isArray(errors.data) && errors.data.some((f) => !!f?.key?.message)
 
   return (
     <>
@@ -216,20 +210,11 @@ const App = () => {
         <form onSubmit={onSubmit}>
           <Flex direction="column" gap="md">
             <Flex direction="column" gap="sm">
-              <Controller
-                control={control}
-                name="token"
-                render={({ field: { value } }) => (
-                  <Clipboard.Root maxW="300px" value={value}>
-                    <Clipboard.Label textStyle="label">Registration Token</Clipboard.Label>
-                    <InputGroup endElement={<ClipboardIconButton />}>
-                      <Clipboard.Input asChild>
-                        <Input disabled={!value} />
-                      </Clipboard.Input>
-                    </InputGroup>
-                  </Clipboard.Root>
-                )}
-              />
+              <Field label="Registration Token">
+                <InputGroup end={<CopyButton value={formValues.token} />}>
+                  <Input value={formValues.token} readOnly disabled={!formValues.token} />
+                </InputGroup>
+              </Field>
               <p className="error-text">
                 {permission === 'denied'
                   ? 'Notification permission denied. Please enable it in your browser / device settings.'
@@ -275,22 +260,17 @@ const App = () => {
             />
             {messageType === 'notification' && (
               <>
-                <Field.Root invalid={!!errors.notification?.title} required={messageType === 'notification'}>
-                  <Field.Label>
-                    Title <Field.RequiredIndicator />
-                  </Field.Label>
+                <Field label="Title" required error={errors.notification?.title?.message}>
                   <Input
                     {...register('notification.title', {
                       required: 'Title is required',
                       onChange: () => trigger('notification.title'),
                     })}
                   />
-                  <Field.ErrorText>{errors.notification?.title?.message ?? ''}</Field.ErrorText>
-                </Field.Root>
-                <Field.Root>
-                  <Field.Label>Body</Field.Label>
+                </Field>
+                <Field label="Body">
                   <Input {...register('notification.body')} />
-                </Field.Root>
+                </Field>
               </>
             )}
             {messageType === 'data' && (
@@ -300,26 +280,23 @@ const App = () => {
                     <h2 className="section-title">Payload</h2>
                     <Button
                       type="button"
-                      variant="surface"
-                      size="xs"
+                      variant="outline"
+                      size="sm"
                       onClick={() => {
                         append({ key: '', value: '' })
                       }}
                     >
-                      <IoIosAdd />
+                      <Plus />
                       Key-Value Pair
                     </Button>
                   </Flex>
                   {fields.map((field, index) => {
                     return (
                       <Flex gap="sm" align="end" key={field.id}>
-                        <Field.Root
-                          required={messageType === 'data'}
-                          invalid={Array.isArray(errors?.data) && errors.data.some((f) => !!f.key?.message)}
-                        >
-                          {index === 0 && <Field.Label>Key</Field.Label>}
-
+                        <Field label={index === 0 ? 'Key' : undefined} required className="field-grow">
                           <Input
+                            aria-label={index === 0 ? undefined : `Key ${index + 1}`}
+                            aria-invalid={keyInvalid || undefined}
                             {...register(`data.${index}.key`, {
                               required: 'Key is required.',
                               validate: (value) => {
@@ -332,20 +309,23 @@ const App = () => {
                               onChange: () => trigger('data'),
                             })}
                           />
-                        </Field.Root>
-                        <Field.Root>
-                          {index === 0 && <Field.Label>Value</Field.Label>}
-                          <Input {...register(`data.${index}.value`)} />
-                        </Field.Root>
+                        </Field>
+                        <Field label={index === 0 ? 'Value' : undefined} className="field-grow">
+                          <Input
+                            aria-label={index === 0 ? undefined : `Value ${index + 1}`}
+                            {...register(`data.${index}.value`)}
+                          />
+                        </Field>
                         <IconButton
-                          variant="surface"
+                          variant="outline"
+                          aria-label={`Remove pair ${index + 1}`}
                           disabled={fields.length === 1}
                           onClick={() => {
                             remove(index)
                             trigger('data')
                           }}
                         >
-                          <MdDeleteOutline />
+                          <Trash2 />
                         </IconButton>
                       </Flex>
                     )
@@ -360,7 +340,7 @@ const App = () => {
               <Button type="submit">Copy</Button>
               <Button type="button" variant="outline" disabled={!isValid} onClick={openApiExplorerUrl}>
                 Try in API Explorer
-                <LuExternalLink />
+                <ExternalLink />
               </Button>
             </Flex>
           </Flex>

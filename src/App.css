@@ -25,3 +25,7 @@
 .form-actions {
   padding-bottom: 1rem;
 }
+
+.field-grow {
+  flex: 1;
+}
