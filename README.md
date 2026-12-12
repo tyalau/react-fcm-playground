@@ -114,7 +114,7 @@ pnpm dev
 
      ![FCM Token Text Field](./assets/fcm-token-text-field.png)
 
-4. You can compose and preview the payload (learn more about [message types](https://firebase.google.com/docs/cloud-messaging/concept-options#notifications_and_data_messages)):
+4. You can compose and preview the payload (learn more about [message types](https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type)):
    - **Notification Message**
 
      ![Notification Message Payload](./assets/notification-message-payload.png)

@@ -266,7 +266,7 @@ const App = () => {
                   <Text>
                     FCM offers a broad range of messaging options and capabilities.{' '}
                     <Link
-                      href="https://firebase.google.com/docs/cloud-messaging/concept-options#notifications_and_data_messages"
+                      href="https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type"
                       underline="always"
                       isExternal
                     >
