@@ -30,4 +30,18 @@ describe('RadioCard', () => {
     const inputs = await screen.findAllByRole('radio')
     expect(inputs[1]).toBeChecked()
   })
+
+  it('names the group by its label and keeps the addon out of the name', () => {
+    render(
+      <RadioCard
+        label="Choose one"
+        labelAddon={<button type="button">More info</button>}
+        items={items}
+        value="a"
+        onValueChange={() => {}}
+      />
+    )
+    expect(screen.getByRole('radiogroup', { name: 'Choose one' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'More info' })).toBeInTheDocument()
+  })
 })
