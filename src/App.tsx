@@ -1,30 +1,21 @@
 import { useEffect, useState } from 'react'
-import {
-  Button,
-  Clipboard,
-  Container,
-  Field,
-  Flex,
-  Heading,
-  HStack,
-  IconButton,
-  Input,
-  InputGroup,
-  Stack,
-  Text,
-} from '@chakra-ui/react'
+import { Button } from '@tyalau/ui/Button'
+import { Container } from '@tyalau/ui/Container'
+import { Field } from '@tyalau/ui/Field'
+import { Flex } from '@tyalau/ui/Flex'
+import { IconButton } from '@tyalau/ui/IconButton'
+import { Input } from '@tyalau/ui/Input'
+import { InputGroup } from '@tyalau/ui/InputGroup'
 import { Link } from '@tyalau/ui/Link'
 import { Toaster, toast } from '@tyalau/ui/Toast'
 import { getToken } from 'firebase/messaging'
-import { Info } from 'lucide-react'
-import { useFieldArray, useForm, Controller } from 'react-hook-form'
-import { IoIosAdd } from 'react-icons/io'
-import { LuExternalLink } from 'react-icons/lu'
-import { MdDeleteOutline } from 'react-icons/md'
+import { ExternalLink, Info, Plus, Trash2 } from 'lucide-react'
+import { useFieldArray, useForm } from 'react-hook-form'
 import type { MessageForm, MessageType, NotificationMessage } from '@/types/notification'
 import { messaging } from '@/lib/firebase'
 import { useColorMode } from '@/hooks/useColorMode'
 import useFcm from '@/hooks/useFcm'
+import CopyButton from '@/components/CopyButton'
 import Dialog from '@/components/Dialog'
 import JsonSnippet from '@/components/JsonSnippet'
 import RadioCard from '@/components/RadioCard'
@@ -82,15 +73,6 @@ const App = () => {
   // eslint-disable-next-line react-hooks/incompatible-library
   const formValues = watch()
 
-  const ClipboardIconButton = () => {
-    return (
-      <Clipboard.Trigger asChild>
-        <IconButton variant="surface" size="xs" me="-2" disabled={!formValues.token} aria-label="Copy to clipboard">
-          <Clipboard.Indicator />
-        </IconButton>
-      </Clipboard.Trigger>
-    )
-  }
   useFcm()
 
   useEffect(() => {
@@ -209,6 +191,7 @@ const App = () => {
   const dataMessageError = Array.isArray(errors.data)
     ? errors.data.reverse().find((field) => field?.key?.message)?.key?.message
     : undefined
+  const keyInvalid = Array.isArray(errors.data) && errors.data.some((f) => !!f?.key?.message)
 
   return (
     <>
@@ -219,165 +202,149 @@ const App = () => {
         footer={<Button onClick={requestNotificationPermission}>Enable</Button>}
       />
       <Toaster position="bottom-right" theme={colorMode} />
-      <Container>
-        <Flex justifyContent="space-between" alignItems="center" py="2">
-          <Heading>Firebase Cloud Messaging Playground</Heading>
+      <Container className="page">
+        <Flex justify="between" align="center" className="page-header">
+          <h1 className="page-title">Firebase Cloud Messaging Playground</h1>
           <ColorModeButton />
         </Flex>
-        <Stack gap="4" as="form" onSubmit={onSubmit}>
-          <Stack>
-            <Controller
-              control={control}
-              name="token"
-              render={({ field: { value } }) => (
-                <Clipboard.Root maxW="300px" value={value}>
-                  <Clipboard.Label textStyle="label">Registration Token</Clipboard.Label>
-                  <InputGroup endElement={<ClipboardIconButton />}>
-                    <Clipboard.Input asChild>
-                      <Input disabled={!value} />
-                    </Clipboard.Input>
-                  </InputGroup>
-                </Clipboard.Root>
-              )}
-            />
-            <Text fontSize="sm" color="red.500">
-              {permission === 'denied'
-                ? 'Notification permission denied. Please enable it in your browser / device settings.'
-                : ' '}
-            </Text>
-          </Stack>
-          <RadioCard
-            label="Message Type"
-            labelAddon={
-              <ToggleTip
-                icon={<Info />}
-                label="About message types"
-                side="right"
-                align="start"
-                content={
-                  <Text>
-                    FCM offers a broad range of messaging options and capabilities.{' '}
-                    <Link
-                      href="https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type"
-                      underline="always"
-                      isExternal
-                    >
-                      Read more
-                    </Link>
-                  </Text>
-                }
-              />
-            }
-            value={messageType}
-            onValueChange={(value) => setMessageType(value as MessageType)}
-            items={[
-              {
-                value: 'notification',
-                title: 'Notification',
-                description: 'Handled by the FCM SDK automatically',
-              },
-              {
-                value: 'data',
-                title: 'Data',
-                description: 'Handled by the client app',
-              },
-            ]}
-          />
-          {messageType === 'notification' && (
-            <>
-              <Field.Root invalid={!!errors.notification?.title} required={messageType === 'notification'}>
-                <Field.Label>
-                  Title <Field.RequiredIndicator />
-                </Field.Label>
-                <Input
-                  {...register('notification.title', {
-                    required: 'Title is required',
-                    onChange: () => trigger('notification.title'),
-                  })}
+        <form onSubmit={onSubmit}>
+          <Flex direction="column" gap="md">
+            <Flex direction="column" gap="sm">
+              <Field label="Registration Token">
+                <InputGroup end={<CopyButton value={formValues.token} />}>
+                  <Input value={formValues.token} readOnly disabled={!formValues.token} />
+                </InputGroup>
+              </Field>
+              <p className="error-text">
+                {permission === 'denied'
+                  ? 'Notification permission denied. Please enable it in your browser / device settings.'
+                  : ' '}
+              </p>
+            </Flex>
+            <RadioCard
+              label="Message Type"
+              labelAddon={
+                <ToggleTip
+                  icon={<Info />}
+                  label="About message types"
+                  side="right"
+                  align="start"
+                  content={
+                    <p>
+                      FCM offers a broad range of messaging options and capabilities.{' '}
+                      <Link
+                        href="https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type"
+                        underline="always"
+                        isExternal
+                      >
+                        Read more
+                      </Link>
+                    </p>
+                  }
                 />
-                <Field.ErrorText>{errors.notification?.title?.message ?? ''}</Field.ErrorText>
-              </Field.Root>
-              <Field.Root>
-                <Field.Label>Body</Field.Label>
-                <Input {...register('notification.body')} />
-              </Field.Root>
-            </>
-          )}
-          {messageType === 'data' && (
-            <>
-              <Stack gap="2">
-                <HStack justifyContent="space-between" alignItems="center">
-                  <Heading size="sm">Payload</Heading>
-                  <Button
-                    type="button"
-                    variant="surface"
-                    size="xs"
-                    onClick={() => {
-                      append({ key: '', value: '' })
-                    }}
-                  >
-                    <IoIosAdd />
-                    Key-Value Pair
-                  </Button>
-                </HStack>
-                {fields.map((field, index) => {
-                  return (
-                    <HStack gap="2" width="full" key={field.id} alignItems="flex-end">
-                      <Field.Root
-                        required={messageType === 'data'}
-                        invalid={Array.isArray(errors?.data) && errors.data.some((f) => !!f.key?.message)}
-                      >
-                        {index === 0 && <Field.Label>Key</Field.Label>}
+              }
+              value={messageType}
+              onValueChange={(value) => setMessageType(value as MessageType)}
+              items={[
+                {
+                  value: 'notification',
+                  title: 'Notification',
+                  description: 'Handled by the FCM SDK automatically',
+                },
+                {
+                  value: 'data',
+                  title: 'Data',
+                  description: 'Handled by the client app',
+                },
+              ]}
+            />
+            {messageType === 'notification' && (
+              <>
+                <Field label="Title" required error={errors.notification?.title?.message}>
+                  <Input
+                    {...register('notification.title', {
+                      required: 'Title is required',
+                      onChange: () => trigger('notification.title'),
+                    })}
+                  />
+                </Field>
+                <Field label="Body">
+                  <Input {...register('notification.body')} />
+                </Field>
+              </>
+            )}
+            {messageType === 'data' && (
+              <>
+                <Flex direction="column" gap="sm">
+                  <Flex justify="between" align="center">
+                    <h2 className="section-title">Payload</h2>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        append({ key: '', value: '' })
+                      }}
+                    >
+                      <Plus />
+                      Key-Value Pair
+                    </Button>
+                  </Flex>
+                  {fields.map((field, index) => {
+                    return (
+                      <Flex gap="sm" align="end" key={field.id}>
+                        <Field label={index === 0 ? 'Key' : undefined} required className="field-grow">
+                          <Input
+                            aria-label={index === 0 ? undefined : `Key ${index + 1}`}
+                            aria-invalid={keyInvalid || undefined}
+                            {...register(`data.${index}.key`, {
+                              required: 'Key is required.',
+                              validate: (value) => {
+                                const duplicated = getValues('data').find((f, i) => f.key === value && i !== index)
+                                if (duplicated) {
+                                  return 'Each key must be unique.'
+                                }
+                                return true
+                              },
+                              onChange: () => trigger('data'),
+                            })}
+                          />
+                        </Field>
+                        <Field label={index === 0 ? 'Value' : undefined} className="field-grow">
+                          <Input
+                            aria-label={index === 0 ? undefined : `Value ${index + 1}`}
+                            {...register(`data.${index}.value`)}
+                          />
+                        </Field>
+                        <IconButton
+                          variant="outline"
+                          aria-label={`Remove pair ${index + 1}`}
+                          disabled={fields.length === 1}
+                          onClick={() => {
+                            remove(index)
+                            trigger('data')
+                          }}
+                        >
+                          <Trash2 />
+                        </IconButton>
+                      </Flex>
+                    )
+                  })}
+                </Flex>
+                {dataMessageError && <p className="error-text">{dataMessageError}</p>}
+              </>
+            )}
 
-                        <Input
-                          {...register(`data.${index}.key`, {
-                            required: 'Key is required.',
-                            validate: (value) => {
-                              const duplicated = getValues('data').find((f, i) => f.key === value && i !== index)
-                              if (duplicated) {
-                                return 'Each key must be unique.'
-                              }
-                              return true
-                            },
-                            onChange: () => trigger('data'),
-                          })}
-                        />
-                      </Field.Root>
-                      <Field.Root>
-                        {index === 0 && <Field.Label>Value</Field.Label>}
-                        <Input {...register(`data.${index}.value`)} />
-                      </Field.Root>
-                      <IconButton
-                        variant="surface"
-                        disabled={fields.length === 1}
-                        onClick={() => {
-                          remove(index)
-                          trigger('data')
-                        }}
-                      >
-                        <MdDeleteOutline />
-                      </IconButton>
-                    </HStack>
-                  )
-                })}
-              </Stack>
-              {dataMessageError && (
-                <Text fontSize="sm" color="red.500">
-                  {dataMessageError}
-                </Text>
-              )}
-            </>
-          )}
-
-          <JsonSnippet code={getMessagePayload(formValues)} />
-          <HStack gap={2} pb={4}>
-            <Button type="submit">Copy</Button>
-            <Button type="button" variant="outline" disabled={!isValid} onClick={openApiExplorerUrl}>
-              Try in API Explorer
-              <LuExternalLink />
-            </Button>
-          </HStack>
-        </Stack>
+            <JsonSnippet code={getMessagePayload(formValues)} />
+            <Flex gap="sm" className="form-actions">
+              <Button type="submit">Copy</Button>
+              <Button type="button" variant="outline" disabled={!isValid} onClick={openApiExplorerUrl}>
+                Try in API Explorer
+                <ExternalLink />
+              </Button>
+            </Flex>
+          </Flex>
+        </form>
       </Container>
     </>
   )

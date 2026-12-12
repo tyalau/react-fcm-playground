@@ -4,5 +4,7 @@
 
 Replace Chakra UI with the shared `@tyalau/ui` components
 
-- Use `@tyalau/ui` for the color mode button, dialog, message type cards, info tip, links and toasts
+- Use `@tyalau/ui` for the page layout, form fields, buttons, color mode button, dialog, message type cards, info tip, links and toasts
 - Show toasts at the bottom right, following the app's light or dark mode
+- Add a copy button for the registration token
+- Give the key and value inputs and the remove buttons accessible names

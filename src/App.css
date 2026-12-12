@@ -1,0 +1,31 @@
+.page {
+  padding-inline: 1rem;
+}
+
+.page-header {
+  padding-block: 0.5rem;
+}
+
+.page-title {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.error-text {
+  color: var(--error);
+  font-size: 0.875rem;
+}
+
+.form-actions {
+  padding-bottom: 1rem;
+}
+
+.field-grow {
+  flex: 1;
+}
